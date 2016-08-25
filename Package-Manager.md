@@ -37,5 +37,33 @@ Artifact downloaded successfully graphframes:graphframes:0.2.0-spark2.0-s_2.11
 Successfully added artifact graphframes:graphframes:0.2.0-spark2.0-s_2.11
 ```
 Notice the line that say please restart kernel to complete installation of the new package. This is needed only the first time. You can restart the kernel by using the Kernel/Restart menu.Once the Kernel is restarted, the library will be added to the classpath and can be used from your python notebook. 
-It is important to note that some libraries include python module within it e.g GraphFrames. Pixiedust will automatically add the python file into the SparkContext. However, you will need to explicitly call pixiedust.installPackage at the begining of every kernel session so that the python modules can be added to the SparkContext.
+It is important to note that some libraries include python module within it e.g GraphFrames. Pixiedust will automatically add the python file into the SparkContext. However, you will need to explicitly call pixiedust.installPackage at the beginning of every kernel session so that the python modules can be added to the SparkContext.
 
+##Install from maven search repo
+Go to the maven search site of your choice, typically [search.maven.org](http://search.maven.org/) and look for the package of your choice, say "org.apache.commons". In the result page, open the link of the component you like, say commons-proxy. You will then get the groupId, artifactId and version that can be used with pixiedust.installPackgage api.  
+Note: by default, pixiedust will automatically look for the following 2 maven repo: http://repo1.maven.org/maven2 and http://dl.bintray.com/spark-packages/maven. If you use a custom maven repo, you can specify it using the base keyword argument:
+```
+import pixiedust
+pixiedust.installPackage("groupId:artifactId:0", base="<<url to my custom maven repo>>"
+```
+
+##Install a jar directly from an addressable location
+In this scenario, you want to install a jar that is not packaged in a maven repository. You can do that by simply providing the url to the jar file. Pixiedust will then bypass the maven look up and directly download the jar from the specified location:
+
+```
+import pixiedust
+pixiedust.installPackage("https://github.com/ibm-cds-labs/spark.samples/raw/master/dist/streaming-twitter-assembly-1.6.jar")
+```
+
+##Managing you packages
+You can uninstall a package using the following command:
+```
+import pixiedust
+pixiedust.uninstallPackage("<<mypackage>>")
+```
+
+You can also list all the packages installed on your system:
+```
+import pixiedust
+pixiedust.printAllPackages()
+```
