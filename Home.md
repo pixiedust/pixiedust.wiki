@@ -18,7 +18,7 @@ Its current capabilities include:
 
 - **Scala Bridge.** Use scala directly in your Python notebook. Variables are automatically transfered from Python to Scala and vice-versa
 
-- **Extensibility.** Create your own visualizations using the pixiedust extensibility APIs. If you know html and css, you can write and deliver amazing visualizations without having the user to type one line of code. You can control when Pixiedust will make them available in a menu based on the data being displayed.
+- **Extensibility.** Create your own visualizations using the pixiedust extensibility APIs. If you know html and css, you can write and deliver amazing graphics without forcing notebook users to type one line of code. Use the shape of the data to control when Pixiedust shows your visualization in a menu.
 
 _**Note:** Pixiedust currently works with Spark 1.6 and Python 2.7._  
-_**Note:** Pixiedust currently support Spark DataFrames, Spark GraphFrames and Pandas DataFrames. More will be added in the future, but if you can't wait, you can write your own today and contribute it back._
+_**Note:** Pixiedust currently supports Spark DataFrames, Spark GraphFrames and Pandas DataFrames, with more to come. If you can't wait, write your own today and contribute it back._
