@@ -1,12 +1,18 @@
 ##Intro
 
-Want to collaborate and contribute to [pixiedust](https://github.com/ibm-cds-labs/pixiedust)? Welcome! We're glad you're here. Read on to learn how to set up your environment.
+This document explains how to set up your [pixiedust](https://github.com/ibm-cds-labs/pixiedust) environment. 
+These instructions are for: 
+
+- developers who want to collaborate and contribute to pixiedust
+- notebook users who want to use pixiedust *in their local environment*. You can use pixiedust right now on the [IBM Data Science Experience](http://datascience.ibm.com/)&mdash;no setup necessary. But if you prefer to work locally, read on. 
+
+Welcome! We're glad you're here. 
 
 ##System Requirements
 
-To join pixiedust development, you'll want to:
+To join development or use pixiedust locally, you should:
 
-- develop on a computer running Mac OS. Commands and programs may not all run as expected on a Microsoft Windows machine.
+- work on a computer running Mac OS. Commands and programs may not all run as expected on a Microsoft Windows machine.
 - have the latest version of Java, which is 1.8. To check, open Terminal or other command-line interface and run the command `java -version`. If you need to, update your JDK at [Oracle Java Downloads](http://www.oracle.com/technetwork/java/javase/downloads/index-jsp-138363.html#javasejdk).
 
 ##Install and configure tools
@@ -68,7 +74,7 @@ Start by installing **Anaconda Python** (which lets you use Jupyter notebooks) a
   "SPARK_HOME": "/Users/ibm/dev/spark-1.6.0",
   "PYTHONPATH": "/Users/ibm/dev/spark-1.6.0/python/:/Users/ibm/dev/spark-1.6.0/python/lib/py4j-0.9-src.zip",
   "PYTHONSTARTUP": "/Users/ibm/dev/spark-1.6.0/python/pyspark/shell.py",
-  "PYSPARK_SUBMIT_ARGS": "--master local[10] pyspark-shell",
+  "PYSPARK_SUBMIT_ARGS": "--driver-class-path /Users/ibm/data/libs/* --master local[10] pyspark-shell",
   "SPARK_DRIVER_MEMORY":"10G",
   "SPARK_LOCAL_IP":"127.0.0.1"
  }
@@ -76,28 +82,29 @@ Start by installing **Anaconda Python** (which lets you use Jupyter notebooks) a
    ```
    
 8. Save and close the `kernel.json` file.
-10. In your `spark-1.6.0` folder, open the `conf` folder and  find the file called `spark-defaults.conf.template`.
-11. Copy the file.
-12. Rename your copy: `spark-defaults.conf`.
-12. Edit the new `spark-defaults.conf` file and add the following line to it:
 
-   `spark.driver.extraClassPath=<YOUR USER HOME DIRECTORY>/data/libs/*`
-  
-   which looks something like this:
-   
-   ![spark-defaults.conf file](http://developer.ibm.com/clouddataservices/wp-content/uploads/sites/47/2016/07/conf_file.png)
-   
-   Save changes.
+13. Get the code. 
 
-13. Go to the [pixiedust GitHub repository](https://github.com/ibm-cds-labs/pixiedust) and clone the repo to your local machine.
+    - If you are a notebook user who'll only use pixiedust locally, skip ahead to the next step. You don't need the code.
+    - If you are a developer, go the [pixiedust GitHub repository](https://github.com/ibm-cds-labs/pixiedust) and clone the repo to your local machine.
 
 14. Install pixiedust.
 
-   In Terminal, enter the following command, replacing the directory path with the path where you want to install pixiedust (this can be any location you choose) 
+   In Terminal, enter the following command, replacing the directory path with the path where you want to install pixiedust (this can be any location you choose). The command differs depending upon whether you want to develop or just use pixiedust features:
    
-   `pip install --user --upgrade --no-deps -e /Users/dtaieb/watsondev/workspaces/cds_workspace/pixiedust`
+   - To develop for pixiedust, enter and run: 
    
-   Then run it to install pixiedust from your cloned GitHub repo. 
+      `pip install --user -e <your directory path>`
+      
+      which looks something like:
+      
+     `pip install --user -e /Users/dtaieb/watsondev/workspaces/cds_workspace/pixiedust`
+   
+   - To only use pixiedust locally, enter and run: 
+   
+     `pip install --user pixiedust`
+     
+> If you are upgrading, add these options to the pip install command: `--upgrade --no-deps`    
 
 14. Launch Jupyter. 
    
