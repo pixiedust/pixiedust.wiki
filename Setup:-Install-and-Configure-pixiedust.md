@@ -50,7 +50,7 @@ Start by installing **Anaconda Python** (which lets you use Jupyter notebooks) a
 
    - To see it in Finder or Windows Explorer, you must be showing hidden files
    
-   - To find it in Terminal, enter the command `ls -al .ipython`
+   - To find it in Terminal, from your home directory, enter the command `ls -al .ipython`
    
 4. Within the .ipython directory, create a new folder and name it `kernels`.
 5. In the kernels folder, create another new directory call `pyspark1.6`.
@@ -122,10 +122,9 @@ Start by installing **Anaconda Python** (which lets you use Jupyter notebooks) a
 
    ```
    
-   from pixiedust.packageManager import PackageManager
-   pkg=PackageManager()
-   pkg.installPackage("graphframes:graphframes:0")
-   pkg.printAllPackages()
+   import pixiedust
+   pixiedust.installPackage("graphframes:graphframes:0")
+   pixiedust.printAllPackages()
    ```
    >**Error?** If you get a `no module named pixiedust` error, the module probably installed fine, but the notebook can't see it yet. Just restart the Kernel: Within the Jupyter menu at the top of the page, select  **Kernel > Restart Kernel**.
 
@@ -133,7 +132,6 @@ Start by installing **Anaconda Python** (which lets you use Jupyter notebooks) a
 
 
    ```
-from pixiedust.display import *
 sqlContext = SQLContext(sc)
 dd = sqlContext.createDataFrame([
  ("a", "Alice", 34),
