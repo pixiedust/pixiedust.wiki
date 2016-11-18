@@ -45,7 +45,7 @@ Start by installing **Anaconda Python** (which lets you use Jupyter notebooks) a
 ###Configure setup 
 
 1. Open Terminal or another command-line interface.
-2. At your root directory, type `ipython`  
+2. At your root directory, type `ipython locate`  
 3. Check to confirm that you have an .ipython directory 
 
    - To see it in Finder or Windows Explorer, you must be showing hidden files
