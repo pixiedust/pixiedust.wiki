@@ -104,7 +104,7 @@ Start by installing **Anaconda Python** (which lets you use Jupyter notebooks) a
    
      `pip install --user pixiedust`
      
-> If you are upgrading, add these options to the pip install command: `--upgrade --no-deps`    
+> If you are upgrading, add these options to the pip install command: `--upgrade`    
 
 14. Launch Jupyter. 
    
