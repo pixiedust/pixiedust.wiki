@@ -1,4 +1,62 @@
-#Pixiedust display() extensibility API
+# Displaying a DataFrame as a table
+
+## Code walk-through
+
+### Hooking into the display menu
+
+#### class TableDisplayMeta
+
+The first thing you'll want to do is get your tool presented in the menu. Since you're building a tool to display a DataFrame as an HTML table, look at `display/table/__init__.py`:
+
+[pixiedust __init__.py in dir display](https://gist.github.com/rajrsingh/efcb98adf60e936c032a427884b332ce)
+
+Here you see that class `TableDisplayMeta` does 2 things. In the method `getMenuInfo`, it decides what menus to load, depending on the type of entity passed. In the method `newDisplayHandler`, it does the actual data processing.
+
+#### def getMenuInfo
+
+In the `getMenuInfo` method of class `TableDisplayMeta` we check for the type of the entity. Pixiedust currently supports `GraphFrame`s and `PySparkDataFrame`s (currently only 2-dimensional matrix Pandas DataFrames are supported, so you can consider them to be the same as `PySparkDataFrame`s for the purposes of Pixiedust development). 
+
+If it's a Pandas or PySpark DataFrame, we return an array of menu definition objects. A menu definition object consists of 4 properties:
+
+1. `categoryId`: a unique string that identifies the menu "category" or group
+2. `title`: an arbitrary string that describes the menu
+3. `icon`: the name of a fontawesome icon, or a URL for an image
+4. `id`: a unique string that identifies your tool
+
+Pixiedust only has one option for displaying a DataFrame as a table, so we return a single menu object in the array. 
+
+#### def newDisplayHandler
+
+The other method we must implement is `newDisplayHandler`, which is called when the menu item is selected. This is where the DataFrame is actually processed. In this case, we return a new `TableDisplay` object, which does all the heavy lifting that we'll talk about next. 
+
+### Data Processing
+
+ The `TableDisplay` class is defined in `display/table/display.py`. Here is the code: 
+
+[pixiedust display.py in dir display/table](https://gist.github.com/rajrsingh/67e45a1c0ecc64207a189501d9559ea5)
+
+This class must implement one method, `doRender`, which is called with a reference to `self` and a `handlerId`. In the case of DataFrame display, the `handlerId` is unused, so we only need to check for one of our DataFrame entity types. If we have one of those, we'll display it using a [Jinja2](http://jinja.pocoo.org/) HTML template with this line of code: 
+
+`self._addHTMLTemplate('dataframeTable.html', entity=PandasDataFrameAdapter(entity))`
+
+### HTML rendering with Jinja2
+
+The important part here is the file name, `dataframeTable.html`, which by default is found in the templates directory in the same directory as the calling file. `dataframeTable.html` is a Jinja2 template consisting of CSS styles, HTML and data processing language. You should study this file carefully, but the key lines are:
+1. `{% set rows = entity.take(100) %}`: get the first 100 lines of the DataFrame and assign to variable `rows`
+2. `{% for field in entity.getFields() %}`: loop over the fields and display each as a `<th>`
+3. `{% for row in rows %}`: loop over the rows and display each as a `<tr>`
+
+Also note the `<script>` tag at the end of the file. This is where we do some nifty extras like scrolling while keeping the table header in a fixed position and client-side search.
+
+## Build your own table display tool
+
+Now that you've seen how Pixiedust works, let's build a very simple second table display tool. You'll need to do 3 things:
+1. Add a menu item
+2. Hook the menu item to your code
+3. Transform the DataFrame into something a web browser can display (HTML in our case, but it could be SVG, a PDF or something more exotic) using Jinja2 HTML templating
+
+
+
 
 NOTE: what follows is just rough notes....
 
