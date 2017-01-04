@@ -90,7 +90,7 @@ Start by installing **Anaconda Python** (which lets you use Jupyter notebooks) a
 
 14. Install pixiedust.
 
-   In Terminal, enter the following command, replacing the directory path with the path where you want to install pixiedust (this can be any location you choose). The command differs depending upon whether you want to develop or just use pixiedust features:
+   In Terminal, enter the following command, replacing the directory path with the path where you cloned pixiedust. The command differs depending upon whether you want to develop or just use pixiedust features:
    
    - To develop for pixiedust, enter and run: 
    
@@ -100,7 +100,7 @@ Start by installing **Anaconda Python** (which lets you use Jupyter notebooks) a
       
      `pip install --user -e /Users/dtaieb/watsondev/workspaces/cds_workspace/pixiedust`
    
-   - To only use pixiedust locally, enter and run: 
+   - To only use the release version of pixiedust, enter and run: 
    
      `pip install --user pixiedust`
      
