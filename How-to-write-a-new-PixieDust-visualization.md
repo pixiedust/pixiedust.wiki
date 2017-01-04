@@ -10,6 +10,26 @@ The first thing you'll want to do is get your tool presented in the menu. Since 
 
 [pixiedust __init__.py in dir display](https://gist.github.com/rajrsingh/efcb98adf60e936c032a427884b332ce)
 
+```python
+@PixiedustDisplay(isDefault=True)
+class TableDisplayMeta(DisplayHandlerMeta):
+    @addId
+    def getMenuInfo(self,entity, dataHandler):
+        if dataFrameMisc.isPySparkDataFrame(entity) or dataFrameMisc.isPandasDataFrame(entity):
+            return [
+                {"categoryId": "Table", "title": "DataFrame Table", "icon": "fa-table", "id": "dataframe"}
+            ]
+        elif dataFrameMisc.fqName(entity) == "graphframes.graphframe.GraphFrame":
+            return [
+                {"categoryId": "Table", "title": "Graph Vertices", "icon": "fa-location-arrow", "id":"vertices"},
+                {"categoryId": "Table", "title": "Graph Edges", "icon": "fa-link", "id":"edges"}
+            ]
+        else:
+            return []
+    def newDisplayHandler(self,options,entity):
+        return TableDisplay(options,entity)
+``` 
+
 Here you see that class `TableDisplayMeta` does 2 things. In the method `getMenuInfo`, it decides what menus to load, depending on the type of entity passed. In the method `newDisplayHandler`, it does the actual data processing.
 
 #### def getMenuInfo
@@ -35,13 +55,34 @@ The other method we must implement is `newDisplayHandler`, which is called when 
 
 [pixiedust display.py in dir display/table](https://gist.github.com/rajrsingh/67e45a1c0ecc64207a189501d9559ea5)
 
-This class must implement one method, `doRender`, which is called with a reference to `self` and a `handlerId`. In the case of DataFrame display, the `handlerId` is unused, so we only need to check for one of our DataFrame entity types. If we have one of those, we'll display it using a [Jinja2](http://jinja.pocoo.org/) HTML template with this line of code: 
+```python
+class TableDisplay(Display):
+    def doRender(self, handlerId):
+        entity=self.entity       
+        if dataFrameMisc.fqName(entity) == "graphframes.graphframe.GraphFrame":
+            if handlerId == "edges":
+                entity=entity.edges
+            else:
+                entity=entity.vertices
+        if dataFrameMisc.isPySparkDataFrame(entity) or dataFrameMisc.isPandasDataFrame(entity):
+            self._addHTMLTemplate('dataframeTable.html', entity=PandasDataFrameAdapter(entity))
+            return
+            
+        self._addHTML("""
+            <b>Unable to display object</b>
+        """
+        )
+```
 
-`self._addHTMLTemplate('dataframeTable.html', entity=PandasDataFrameAdapter(entity))`
+This class must implement one method, `doRender`, which is called with a reference to `self` and a `handlerId`. In the case of DataFrame display, the `handlerId` is unused, so we only need to check for one of our DataFrame entity types. If we have one of those, we'll display it using a [Jinja2](http://jinja.pocoo.org/) HTML template. 
 
 ### HTML rendering with Jinja2
 
-The important part here is the file name, `dataframeTable.html`, which by default is found in the templates directory in the same directory as the calling file. `dataframeTable.html` is a Jinja2 template consisting of CSS styles, HTML and data processing language. You should study this file carefully, but the key lines are:
+This line of code: 
+
+`self._addHTMLTemplate('dataframeTable.html', entity=PandasDataFrameAdapter(entity))`
+
+is the key to rendering our data. `dataframeTable.html` (by default found in the templates directory in the same directory as the calling file) is a Jinja2 template consisting of CSS styles, HTML and data processing language. You should study this file carefully [here](https://gist.github.com/rajrsingh/8bdfe8ac7b87f442640f85292b1aab82), but the key lines are:
 1. `{% set rows = entity.take(100) %}`: get the first 100 lines of the DataFrame and assign to variable `rows`
 2. `{% for field in entity.getFields() %}`: loop over the fields and display each as a `<th>`
 3. `{% for row in rows %}`: loop over the rows and display each as a `<tr>`
@@ -57,6 +98,7 @@ Now that you've seen how Pixiedust works, let's build a very simple second table
 
 
 
+<hr>
 
 NOTE: what follows is just rough notes....
 
