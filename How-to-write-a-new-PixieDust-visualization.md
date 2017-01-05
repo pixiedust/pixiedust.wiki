@@ -96,52 +96,87 @@ Now that you've seen how Pixiedust works, let's build a very simple second table
 2. Hook the menu item to your code
 3. Transform the DataFrame into something a web browser can display (HTML in our case, but it could be SVG, a PDF or something more exotic) using Jinja2 HTML templating
 
+### Add a menu item and hook it to your code
 
+Have Pixiedust recognize your new menu item code by adding this line in the imports of __init__.py (in the directory `display/table`):
 
-<hr>
+`from .SimpleDisplayMeta import SimpleDisplayMeta`
 
-NOTE: what follows is just rough notes....
+Then create the file SimpleDisplayMeta.py and enter this code: 
 
-## display()
-`display/__init__.py` => `def display(entity, **kwargs):` (line 39)
+```python 
+from .SimpleDisplay import SimpleDisplay
+from ..display import *
+import pixiedust.utils.dataFrameMisc as dataFrameMisc
 
-- `getSelectedHandler` method is required 
-- `dataHandler` method is optional
+@PixiedustDisplay()
+class SimpleDisplayMeta(DisplayHandlerMeta):
+   @addId
+   def getMenuInfo(self,entity,dataHandler):
+        if dataFrameMisc.isPySparkDataFrame(entity) or dataFrameMisc.isPandasDataFrame(entity):   
+           return [
+               {"categoryId": "Table", "title": "Simple Table", "icon": "fa-table", "id": "simpleTest"}
+           ]
+        else:
+           return []
+   def newDisplayHandler(self,options,entity):
+       return SimpleDisplay(options,entity)
+```
 
-To register yourself in `DisplayHandler` you need to create a class that inherits from `DisplayHandlerMeta`. To register as a handler, annotate with `@PixiedustDisplay`. In that class, override `getMenuInfo` and `newDisplayHandler`: 
+As described earlier, the method `getMenuInfo` provides the hook to add a menu item to the user interface. You specify "Table" as the `categoryID` to add this tool to the existing Table menu. Give it any `title` and `icon` you want. And finally, give it a unique id, such as "simpleTest". 
 
-### getMenuInfo
-example: `display/table/__init__.py`
+The `newDisplayHandler` method specifies the code that will be used to do the data processing work. Let's write that code now.
 
-if it returns empty, that means you can't handle it
-if you can handle it, return JSON that describes how to build a menu
-- categoryId (unique)
-- title (string)
-- icon (image or fontawesome name)
+### DataFrame => HTML
 
-### newDisplayHandler
-return a class that inherits from Display
-example: `display/table/display.py`
+Create the file SimpleDisplay.py in the directory `display/table`, and enter this code:
 
-- implement `doRender`
-  - get the entity: `entity = self.entity`
-  - use Jinja2 to do `self._addHTMLTemplate('path to Jinja HTML file', entity)`
-(Jinja HTML template file will be in `templates` directory)
-  - optionally use `self._addScriptElement(URL, checkJSVar, callback=self.renderTemplate(js file in templates directory) )`
+```python
+from ..display import *
+from pyspark.sql import DataFrame
+from pixiedust.utils.dataFrameAdapter import *
+import pixiedust.utils.dataFrameMisc as dataFrameMisc
+    
+class SimpleDisplay(Display):
+    def doRender(self, handlerId):
+        entity=self.entity
+        if dataFrameMisc.isPySparkDataFrame(entity) or dataFrameMisc.isPandasDataFrame(entity):
+            self._addHTMLTemplate('simpleTable.html', entity=PandasDataFrameAdapter(entity))
+            return
+            
+        self._addHTML("""
+            <b>Unable to display object</b>
+        """
+        )
+```
 
-## charting
+All you're really doing here is defining a mechanism to call the right Jinja template -- `simpleTable.html` found in the `templates` directory -- for processing the data. Once you're working on the template, the sky's the limit for what you can do. But just to finish out this example, here's some extremely simple code you can add there:
 
-- subset of display
-- doesn't work off entity. looks for handler then gets renderers
-- renderer should extend a `...BaseDisplay` and annotates `@PixiedustRenderer` with id that matches something from `display/chart/__init__.py`
-- implement `doRenderChart(self)`
+```HTML
+<table class="table table-striped">
+   <thead>                 
+       {%for field in entity.schema.fields%}
+       <th>{{field.name}}</th>
+       {%endfor%}
+   </thead>
+   <tbody>
+       {%for row in entity.take(100)%}
+       <tr>
+           {%for field in entity.schema.fields%}
+           <td>{{row[field.name]}}</td>
+           {%endfor%}
+       </tr>
+       {%endfor%}
+   </tbody>
+</table>
+```
 
-## what is pixiedust
-for PySpark
-- Visualization
-- Package management
-- Cloud integration
-- Scala bridge
-- Embedded apps
-- Spark progress monitor
+### What you get
 
+Now that the code is complete. Let's update Pixiedust in our notebook and see the results. Shut down your Jupyter environment, run the below command from your terminal, and restart Jupyter to get the new code. 
+
+`pip install --user -e <your directory path to pixiedust code>`
+
+You should now see something resembling the screenshot below. The table menu is now a dropdown with two options, "DataFrame Table" and your new "Simple Table". Choosing "Simple Table" displays the data using the template you defined in simpleTable.html! 
+
+![new table menu added](http://developer.ibm.com/clouddataservices/wp-content/uploads/sites/85/2017/01/pixiedustnewtableoption.png)
