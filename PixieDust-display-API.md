@@ -12,30 +12,31 @@ To get started, let's look at some sample code that create a data frame with sim
 ```
 #import pixiedust display module
 from pixiedust.display import *
+
 #Create a dataframe with Quarterly sales results
 sqlContext = SQLContext(sc)
-df = sqlContext.createDataFrame([
-  [(2010, 'Camping Equipment', 3),
- 	(2010, 'Golf Equipment', 1),
- 	(2010, 'Mountaineering Equipment', 1),
- 	(2010, 'Outdoor Protection', 2),
- 	(2010, 'Personal Accessories', 2),
- 	(2011, 'Camping Equipment', 4),
- 	(2011, 'Golf Equipment', 5),
- 	(2011, 'Mountaineering Equipment',2),
- 	(2011, 'Outdoor Protection', 4),
- 	(2011, 'Personal Accessories', 2),
- 	(2012, 'Camping Equipment', 5),
- 	(2012, 'Golf Equipment', 5),
- 	(2012, 'Mountaineering Equipment', 3),
- 	(2012, 'Outdoor Protection', 5),
- 	(2012, 'Personal Accessories', 3),
- 	(2013, 'Camping Equipment', 8),
- 	(2013, 'Golf Equipment', 5),
- 	(2013, 'Mountaineering Equipment', 3),
- 	(2013, 'Outdoor Protection', 8),
- 	(2013, 'Personal Accessories', 4)],
-	["year","zone","unique_customers"])
+dd = sqlContext.createDataFrame(
+    [(2010, 'Camping Equipment', 3),
+     (2010, 'Golf Equipment', 1),
+     (2010, 'Mountaineering Equipment', 1),
+     (2010, 'Outdoor Protection', 2),
+     (2010, 'Personal Accessories', 2),
+     (2011, 'Camping Equipment', 4),
+     (2011, 'Golf Equipment', 5),
+     (2011, 'Mountaineering Equipment',2),
+     (2011, 'Outdoor Protection', 4),
+     (2011, 'Personal Accessories', 2),
+     (2012, 'Camping Equipment', 5),
+     (2012, 'Golf Equipment', 5),
+     (2012, 'Mountaineering Equipment', 3),
+     (2012, 'Outdoor Protection', 5),
+     (2012, 'Personal Accessories', 3),
+     (2013, 'Camping Equipment', 8),
+     (2013, 'Golf Equipment', 5),
+     (2013, 'Mountaineering Equipment', 3),
+     (2013, 'Outdoor Protection', 8),
+     (2013, 'Personal Accessories', 4)],
+    ["year", "zone", "unique_customers"])
 	
 #call a simple display api to visualize the data
 display(dd)
