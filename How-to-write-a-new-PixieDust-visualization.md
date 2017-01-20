@@ -8,7 +8,7 @@
 
 The first thing you'll want to do is get your tool presented in the menu. Since you're building a tool to display a DataFrame as an HTML table, look at `display/table/__init__.py`:
 
-[pixiedust __init__.py in dir display](https://gist.github.com/rajrsingh/efcb98adf60e936c032a427884b332ce)
+[pixiedust __init__.py in dir display/table](https://gist.github.com/rajrsingh/efcb98adf60e936c032a427884b332ce)
 
 ```python
 @PixiedustDisplay(isDefault=True)
