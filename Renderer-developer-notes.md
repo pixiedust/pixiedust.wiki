@@ -1,4 +1,6 @@
-# display()
+# Renderer developer notes
+
+## display()
 `display/__init__.py` => `def display(entity, **kwargs):` (line 39)
 
 - `getSelectedHandler` method is required 
