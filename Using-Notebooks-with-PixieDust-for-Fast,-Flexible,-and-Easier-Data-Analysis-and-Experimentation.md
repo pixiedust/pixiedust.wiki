@@ -1,3 +1,4 @@
+
 > Interactive notebooks are powerful tools for fast and flexible experimentation and data analysis. Notebooks can contain live code, static text, equations and visualizations. In this lab, you create a notebook via the IBM Data Science Experience to explore and visualize data to gain insight. We will be using PixieDust, an open source Python notebook helper library, to visualize the data in different ways (e.g., charts, maps, etc.) with one simple call.
 
 <center>
@@ -15,13 +16,13 @@ In this tutorial, you will learn about and get familiar with:
 * [Las Vegas Open Data](https://opendata.lasvegasnevada.gov)
 
   
-The tutorial can also be followed from a local Jupyter Notebook environment. However, the instructions and screenshots here focus on the DSX environment. You may access this tutorial at later time and go through it at your own pace here: [http://ibm.biz/pixiedustlab](http://ibm.biz/pixiedustlab)
+The tutorial can also followed from a local Jupyter Notebook environment. However, the instructions and screenshots here walk through the notebook in the DSX environment. You may access this tutorial at a later time and try it again at your own pace from here: [http://ibm.biz/pixiedustlab](http://ibm.biz/pixiedustlab)
 
 > Note: For best results, use the latest version of either Mozilla Firefox or Google Chrome.
 
 # DSX  
 
-**DSX** is an interactive, collaborative, cloud-based environment where data scientists and developers can use tools (e.g., RStudio, Jupyter Notebooks, Spark, etc.) to collaborate, share, and gather insight from their data.
+**DSX** is an interactive, collaborative, cloud-based environment where data scientists, developers, and other interested in data can use tools (e.g., RStudio, Jupyter Notebooks, Spark, etc.) to collaborate, share, and gather insight from their data.
 
 
 ### Sign Up
@@ -51,19 +52,19 @@ From your browser:
 
 # Jupyter Notebooks
 
-**Jupyter Notebooks** are a powerful tool for fast and flexible data analysis and contains live code, equations, visualizations and explanatory text.
+**Jupyter Notebooks** are a powerful tool for fast and flexible data analysis and can contain live code, equations, visualizations and explanatory text.
 
 
 ### Create a New Notebook
 
-After signing into DSX, you will need to create a noteboook to experiment with our data and a project to house our notebook:
+You will need to create a noteboook to experiment with the data and a project to house your notebook. After signing into DSX:
 
-1. On the upper right of the screen, click the **`+`** plus sign and choose **Create project**.
-2. Enter a **Name** for the project
+1. On the upper right of the DSX site, click the **`+`** and choose **Create project**.
+2. Enter a **Name** for your project
 3. Select a **Spark Service**
 4. Click **Create**
 
-From within the new project we now create our notebook:
+From within the new project, you will create your notebook:
 
 1. Click **add notebooks**
 1. Click the **Blank** tab in the Create Notebook form
@@ -73,9 +74,11 @@ From within the new project we now create our notebook:
 1. Select the **Spark Service**
 1. Click **Create Notebook**
 
-We are now in our notebook and ready to start working.
+You are now in your notebook and ready to start working.
 
-> When you use a notebook in DSX, you can run a cell only by selecting it, then going to the toolbar and clicking on the Run Cell **(▸)** button. When a cell is running, an **`[*]`** is shown beside the cell. Once the cell has finished the asterisks is replaced by a number. If you don’t see the Jupyter toolbar showing that run button and other notebook controls, you’re not in edit mode. Go to the dark blue toolbar above the notebook and click the edit (pencil) icon.
+> When you use a notebook in DSX, you can run a cell only by selecting it, then going to the toolbar and clicking on the Run Cell **(▸)** button. When a cell is running, an **`[*]`** is shown beside the cell. Once the cell has finished the asterisks is replaced by a number.
+> 
+> If you don’t see the Jupyter toolbar showing the Run Cell **(▸)** button and other notebook controls, you are not in edit mode. Go to the dark blue toolbar above the notebook and click the edit (pencil) icon.
 
 ![toobar](https://cdn-images-1.medium.com/max/1600/1*_TdX11w44zy5_PbMqpPREg.png)
 
@@ -92,7 +95,7 @@ To improve the notebook experience PixieDust simplies much of this and provides 
 
 ### Update PixieDust
 
-DSX already comes with the PixieDust library installed however, it is always a good idea to make sure you have the latest version:
+DSX already comes with the PixieDust library installed, but it is always a good idea to make sure you have the latest version:
 
 1. In the first cell of the notebook enter:
 
@@ -110,7 +113,7 @@ After the cell completes and PixieDust is successfully updated, the kernel must 
 
 ### Import PixieDust  
 
-Before, we can use the PixieDust library it must be imported into the notebook:
+Before, you can use the PixieDust library it must be imported into the notebook:
 
 1. In the next cell enter:
 
@@ -119,20 +122,20 @@ Before, we can use the PixieDust library it must be imported into the notebook:
 	```
 1. Click on the Run Cell **(▸)** button
 
-> Whenever the kernel is restarted, the **`import pixiedust`** cell before continuing.
+> Note: Whenever the kernel is restarted, the **`import pixiedust`** cell must be run before continuing.
 
-PixieDust has been updated and imported, we are now ready to play with our data!
+PixieDust has been updated and imported, you are now ready to play with your data!
 
 
 # Las Vegas Open Data
 
-**Las Vegas Open Data** is the online home of a large portion of the data the City of Las Vegas collects for citizens to see and use.  
+**Las Vegas Open Data** is the online home of a large portion of the data the City of Las Vegas collects and makes available for citizens to see and use.  
 
-Since we are here in Las Vegas we thought it would be good to take a look at some data from the city of Las Vegas. More specifically, we will be playing with the [Las Vegas Restaurant Inspections](https://opendata.lasvegasnevada.gov/Public-Safety/Restaurant-Inspections/q8ye-5kwk) data. This dataset contains demerits, grades, etc from inspections of Las Vegas restaurants.
+Since you are here in Las Vegas, it would be good to take a look at some data from the city of Las Vegas. More specifically, the [Las Vegas Restaurant Inspections](https://opendata.lasvegasnevada.gov/Public-Safety/Restaurant-Inspections/q8ye-5kwk) data. This dataset contains demerits, grades, etc from inspections of Las Vegas restaurants.
 
 ### Load the Data
 
-With PixieDust, we can easily load CSV data from a URL into a PySpark DataFrame in the notebook.
+With PixieDust, you can easily load CSV data from a URL into a PySpark DataFrame in the notebook.
 
 In a new cell enter and run:
 
@@ -142,11 +145,11 @@ inspections = pixiedust.sampleData("https://opendata.lasvegasnevada.gov/resource
 
 >  Remember to wait for the **`[*]`** indicator to turn into number, at which point the cell has completed running.
 
-Here, we pass the URL of the **Las Vegas Restaurant Inspections** CSV file to PixieDust's **`sampleData`** API and store the data into a **inspections** variable. In the output, we see logging from PixieDust as it downloads the files and creates the dataframe.
+Here, you are passing the URL of the **Las Vegas Restaurant Inspections** CSV file to PixieDust's **`sampleData`** API and store the resultant dataframe into an **inspections** variable. In the output, you will see logging from PixieDust as it downloads the files and creates the dataframe.
 
 ### View the Data
 
-Now that we have the data in our notebook, it is time to take a look at it. With PixieDust's **`display`** API, we can view and visualize the data.
+Now that you have the data in your notebook, it is time to take a look at it. With PixieDust's **`display`** API, you can easily view and visualize the data.
 
 In a new cell enter and run:
 
@@ -162,11 +165,11 @@ The output from this cell is the PixieDust **`display`** output which includes a
 
 <br>
 
-By default you will be presented with the Table View showing where we cab see a sampling (100 rows max) of the data and the schema of the data, that is which columns are strings, integers, etc.
+By default, you will be presented with the Table View showing a sampling (100 rows max) of the data and the schema of the data, that is which columns are strings, integers, etc.
 
 ### Filter the Data
 
-Looking at the restaurants data in the table, you may notice it contains entries for restaurants outside of Las Vegas. We can however, filter this dataset to a subset of only Las Vegas restaurants.
+Looking at the restaurants data in the table, you may notice it contains entries for restaurants outside of Las Vegas. You can however, filter this to a subset of only Las Vegas restaurants.
 
 In a new cell enter and run:
 
@@ -176,11 +179,11 @@ lasDF = sqlContext.sql("SELECT * FROM restaurants WHERE city='Las Vegas'")
 lasDF.count()
 ```
 
-Using a basic SQL query we are able to filter and create a new dataframe with only restaurants in Las Vegas and output the number of records.
+Using a basic SQL query, you filtered the data and created a new dataframe with only restaurants in Las Vegas. The cell output is a count of entries specifically for Las Vegas.
 
 # Visualize the Data
 
-With our data ready to go, we can now begin to visualize it as charts and not just a bland table.
+With your data ready to go, you can begin to visualize it as charts and not just a simple table.
 
 ### Number of Restaurants By Categories  
 
@@ -191,7 +194,7 @@ bycat = lasDF.groupBy("category_name").count()
 display(bycat)
 ```
 
-The result is a new table showing the number of restaurants by categories in the city of Las Vegas. From the PixieDust **`display`** output toolbar, we can view this data in multiple ways:
+The result is a new table showing the number of entries by categories in the city of Las Vegas. From the PixieDust **`display`** output toolbar, you can view this data in multiple ways:
 
 1. Click the Chart dropdown menu and choose **Bar Chart**
 
@@ -206,11 +209,11 @@ The result is a new table showing the number of restaurants by categories in the
 
 1. Click **OK**
 
-And just like that we have a bar chart showing the percentages of the restaurants with a given grade!
+And just like that you have a bar chart showing the percentages of the entries with a given grade!
 
 ### Rendering Options
 
-We can play around with the chart further to provide a better visual experience. PixieDust supports mulitple renderers, each with their pros and cons. The default renderer is **matplotlib** but we can easily switch to a different renderer.
+You can play around with the chart further to provide a better visual experience. PixieDust supports mulitple renderers, each with their own set of features and distinct look. The default renderer is **matplotlib** but you can easily switch to a different renderer.
 
 1. Click the **Renderer** dropdown menu and choose **bokeh**
 
@@ -220,11 +223,11 @@ We can play around with the chart further to provide a better visual experience.
 
 	![renderer](https://developer.ibm.com/clouddataservices/wp-content/uploads/sites/85/2017/03/pixiedust-show-legend.png)
 
-We now have a nice bar chart showing count of the different categories of places to eat. It's probably no surprise that most are restaurants and bars.
+The result is a nice bar chart showing the count of the different categories of places to eat. It's probably no surprise that most are restaurants and bars.
 
 ### Inspection Demerits and Grades
 
-What if we wanted to visualize something a little more complex? What if we wanted to see the average number of inspection demerits per category clustered by the inspection grade?  
+What if you wanted to visualize something a little more complex? What if you wanted to see the average number of inspection demerits per category clustered by the inspection grade? Give it a try!  
 
 1. In a new cell enter and run:
 
@@ -251,9 +254,9 @@ What if we wanted to visualize something a little more complex? What if we wante
 
 ### Current Demerits vs Inspection Demerits
 
-We are not restricted to just bar charts. We can try other charts to gain additional insights from the data.
+You are not restricted to just bar charts. You can try other charts to gain additional insights and different perspective of the data.
 
-1. Click the **Options** button to launch the **Bar Chart Options** dialog
+1. Click the **Options** button to launch the **Chart Options** dialog
 
 1. From the **Chart Options** dialog
 	1. Set the **Keys** to **`inspection_demerits`**
@@ -269,15 +272,17 @@ We are not restricted to just bar charts. We can try other charts to gain additi
 
 	![scatter](https://developer.ibm.com/clouddataservices/wp-content/uploads/sites/85/2017/03/pixiedust-scatter-plot.png)  
 
+What can be gathered from this chart?  
+
 # Map the Data
 
 When looking at the sample data, you may have noticed it also includes the location data of the restaurants. Plotting these points on a map can also be done with PixieDust.
 
 ### Access Token
 
-For the **Map** renderers, a token is required for them to function properly. Currently, PixieDust has two map renderers (i.e, Google, MapBox). For this section of the tutorial, we will be using the **MapBox** renderer and thus a [MapBox API Access Token](https://www.mapbox.com/help/create-api-access-token/) will need to be created if you choose to continue.
+For the **Map** renderers, a token is required for them to display properly. Currently, PixieDust has two map renderers (i.e, Google, MapBox). For this section of the tutorial, you will be using the **MapBox** renderer and thus a [MapBox API Access Token](https://www.mapbox.com/help/create-api-access-token/) will need to be created if you choose to continue.
 
-In a new browser window:
+In a new browser tab:
 
 1. If you do not have an MapBox account, please **Sign up** for one: [https://www.mapbox.com/studio/signup](https://www.mapbox.com/studio/signup/)
 
@@ -299,7 +304,7 @@ In a new browser window:
 
 The current data includes the longitude/latitude in the **`location_1`** field as a string like such: `POINT (-114.923505 36.114434)`
 
-However, the current **Map** renderers in PixieDust expect the longitude and latitude as separate number fields. The first thing we will need to do is parse the **`location_1`** field into separate longitude and latitude number fields.
+However, the current **Map** renderers in PixieDust expect the longitude and latitude as separate number fields. The first thing you will need to do is parse the **`location_1`** field into separate longitude and latitude number fields.
 
 > Note: Python is indentation sensitive. Do not mix space and tab indentations. Either use strictly spaces or tabs for all indentations.
 
@@ -326,11 +331,11 @@ lonlatDF = lonDF.withColumn("lat", udfValueToLat("location_1"))
 lonlatDF.printSchema()
 ```
 
-We should now have a new dataframe (**lonlatDF**) with two new columns (**`lon`**, **`lat`**) which contains restaurants longitude and latitude.
+You should have a new dataframe (**lonlatDF**) with two new columns (**`lon`**, **`lat`**) which contain the longitude and latitude for the restaurant.
 
 ### View the Map Data
 
-We are ready to view the data on a map.
+You are ready to view the data on a map.
 
 1. In a new cell enter and run:
 
@@ -347,7 +352,7 @@ We are ready to view the data on a map.
 	4. Enter your access token from MapBox into the **MapBox Access Token** field
 	4. Click **OK**
 
-		![token](https://developer.ibm.com/clouddataservices/wp-content/uploads/sites/85/2017/03/pixiedust-mapbox-token.png)
+		![options](https://developer.ibm.com/clouddataservices/wp-content/uploads/sites/85/2017/03/pixiedust-mapbox-options.png)
 
 1. Click the **kind** dropdown menu and choose **choropleth**
 
@@ -360,11 +365,11 @@ You can move around the map and zoom into the various areas and get a quick glim
 
 Before finishing the tutorial and stepping away do not forget to sign out of DSX and close out of any additional tabs you opened up.
 
-In this tutorial, we covered some of the basics of visualizing data from a Jupyter Notebook with PixieDust in the IBM Data Science Experience. Visualization is just one aspect of PixieDust. PixieDust contains additional features such as a **Package Manager**, **Spark Progress Monitor**, and **Scala Bridge** to name a few.
+In this tutorial, you covered some of the basics of visualizing data from a Jupyter Notebook with PixieDust in the IBM Data Science Experience. Visualization is just one aspect of PixieDust. PixieDust contains additional features such as a **Package Manager**, **Spark Progress Monitor**, and **Scala Bridge** to name a few.
 
 Likewise DSX has numerous tools to analyze your data. DSX tools make it easier to share, collaborate, and solve your toughest data challenges.
 
-Feel free to sign back into DSX at later time and continue with analyzing and visualizing the data further.
+Feel free to sign back into DSX at later time and continue with analyzing and visualizing this data further. Better yet, load start experimenting with your own data.
 
 
 # Links
@@ -383,6 +388,4 @@ Feel free to sign back into DSX at later time and continue with analyzing and vi
 	[https://github.com/ibm-cds-labs/pixiedust/blob/master/notebook/Intro to PixieDust.ipynb](https://github.com/ibm-cds-labs/pixiedust/blob/master/notebook/Intro%20to%20PixieDust.ipynb)
 * FlightPredict II: The Sequel  
 	[https://medium.com/ibm-watson-data-lab/flightpredict-ii-the-sequel-fb613afd6e91](https://medium.com/ibm-watson-data-lab/flightpredict-ii-the-sequel-fb613afd6e91)
-
-
 
