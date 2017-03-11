@@ -1,7 +1,7 @@
 > Interactive notebooks are powerful tools for fast and flexible experimentation and data analysis. Notebooks can contain live code, static text, equations and visualizations. In this lab, you create a notebook via the IBM Data Science Experience to explore and visualize data to gain insight. We will be using PixieDust, an open source Python notebook helper library, to visualize the data in different ways (e.g., charts, maps, etc.) with one simple call.
 
 <center>
-![pixiedust](http://developer.ibm.com/clouddataservices/wp-content/uploads/sites/85/2017/03/pixiedust200.png)
+![pixiedust](https://developer.ibm.com/clouddataservices/wp-content/uploads/sites/85/2017/03/pixiedust200.png)
 </center>
 <br>  
 
@@ -15,10 +15,9 @@ In this tutorial, you will learn about and get familiar with:
 * [Las Vegas Open Data](https://opendata.lasvegasnevada.gov)
 
   
-While you can run through this tutorial from a local Jupyter Notebook environment, for this session we will be using DSX.
+The tutorial can also be followed from a local Jupyter Notebook environment. However, the instructions and screenshots here focus on the DSX environment. You may access this tutorial at later time and go through it at your own pace here: [http://ibm.biz/pixiedustlab](http://ibm.biz/pixiedustlab)
 
 > Note: For best results, use the latest version of either Mozilla Firefox or Google Chrome.
-
 
 # DSX  
 
@@ -368,8 +367,10 @@ Likewise DSX has numerous tools to analyze your data. DSX tools make it easier t
 Feel free to sign back into DSX at later time and continue with analyzing and visualizing the data further.
 
 
-# More Info
+# Links
 
+* PixieDust Hello World Lab  
+	[http://ibm.biz/pixiedustlab](http://ibm.biz/pixiedustlab)
 * IBM Data Science Experience  
 	[http://datascience.ibm.com](http://datascience.ibm.com)
 * The Jupyter Notebook  
