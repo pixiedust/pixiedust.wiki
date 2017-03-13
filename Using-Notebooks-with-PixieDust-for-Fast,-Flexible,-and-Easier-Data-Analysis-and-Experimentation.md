@@ -16,7 +16,7 @@ In this tutorial, you will learn about and get familiar with:
 * [Las Vegas Open Data](https://opendata.lasvegasnevada.gov)
 
   
-The tutorial can also followed from a local Jupyter Notebook environment. However, the instructions and screenshots here walk through the notebook in the DSX environment. You may access this tutorial at a later time and try it again at your own pace from here: [http://ibm.biz/pixiedustlab](http://ibm.biz/pixiedustlab)
+The tutorial can also be followed from a local Jupyter Notebook environment. However, the instructions and screenshots here walk through the notebook in the DSX environment. You may access this tutorial at a later time and try it again at your own pace from here: [http://ibm.biz/pixiedustlab](http://ibm.biz/pixiedustlab)
 
 > Note: For best results, use the latest version of either Mozilla Firefox or Google Chrome.
 
