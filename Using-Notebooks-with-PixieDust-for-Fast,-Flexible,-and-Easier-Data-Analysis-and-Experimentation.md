@@ -22,7 +22,7 @@ The tutorial can also be followed from a local Jupyter Notebook environment. How
 
 # DSX  
 
-**DSX** is an interactive, collaborative, cloud-based environment where data scientists, developers, and other interested in data can use tools (e.g., RStudio, Jupyter Notebooks, Spark, etc.) to collaborate, share, and gather insight from their data.
+**DSX** is an interactive, collaborative, cloud-based environment where data scientists, developers, and other interested in data science can use tools (e.g., RStudio, Jupyter Notebooks, Spark, etc.) to collaborate, share, and gather insight from their data.
 
 
 ### Sign Up
