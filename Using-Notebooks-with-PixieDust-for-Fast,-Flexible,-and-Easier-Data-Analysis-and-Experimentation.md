@@ -1,14 +1,12 @@
 
 > Interactive notebooks are powerful tools for fast and flexible experimentation and data analysis. Notebooks can contain live code, static text, equations and visualizations. In this lab, you create a notebook via the IBM Data Science Experience to explore and visualize data to gain insight. We will be using PixieDust, an open source Python notebook helper library, to visualize the data in different ways (e.g., charts, maps, etc.) with one simple call.
 
-<center>
 ![pixiedust](https://developer.ibm.com/clouddataservices/wp-content/uploads/sites/85/2017/03/pixiedust200.png)
-</center>
 <br>  
 
 # Overview
 
-In this tutorial, you will learn about and get familiar with:
+In this tutorial, you will learning about and using:
 
 * [IBM Data Science Experience](http://datascience.ibm.com/) (DSX)
 * [Jupyter Notebooks](https://jupyter.org/)
@@ -16,13 +14,13 @@ In this tutorial, you will learn about and get familiar with:
 * [Las Vegas Open Data](https://opendata.lasvegasnevada.gov)
 
   
-The tutorial can also be followed from a local Jupyter Notebook environment. However, the instructions and screenshots here walk through the notebook in the DSX environment. You may access this tutorial at a later time and try it again at your own pace from here: [http://ibm.biz/pixiedustlab](http://ibm.biz/pixiedustlab)
+The tutorial can be followed from a local Jupyter Notebook environment. However, the instructions and screenshots here walk through the notebook in the DSX environment. You may access this tutorial at a later time and try it again at your own pace from here: [http://ibm.biz/pixiedustlab](http://ibm.biz/pixiedustlab)
 
-> Note: For best results, use the latest version of either Mozilla Firefox or Google Chrome.
+> **Note**: For best results, use the latest version of either Mozilla Firefox or Google Chrome.
 
 # DSX  
 
-**DSX** is an interactive, collaborative, cloud-based environment where data scientists, developers, and other interested in data science can use tools (e.g., RStudio, Jupyter Notebooks, Spark, etc.) to collaborate, share, and gather insight from their data.
+**DSX** is an interactive, collaborative, cloud-based environment where data scientists, developers, and others interested in data science can use tools (e.g., RStudio, Jupyter Notebooks, Spark, etc.) to collaborate, share, and gather insight from their data.
 
 
 ### Sign Up
@@ -104,12 +102,12 @@ DSX already comes with the PixieDust library installed, but it is always a good 
 	```
 1. Click on the Run Cell **(▸)** button  
 
-After the cell completes and PixieDust is successfully updated, the kernel must be restarted. From the notebook toolbar menu:
+After the cell completes, if PixieDust instructed to restart the kernel, from the notebook toolbar menu:
 
 1. Go to **> Kernel > Restart**
 2. Click **Restart** in the confirmation dialog
 
-> Note: The status of the kernel briefly flashes near the upper right corner, alerting when it is **Not Connected**, **Restarting**, **Ready**, etc.
+> **Note**: The status of the kernel briefly flashes near the upper right corner, alerting when it is **Not Connected**, **Restarting**, **Ready**, etc.
 
 ### Import PixieDust  
 
@@ -122,7 +120,7 @@ Before, you can use the PixieDust library it must be imported into the notebook:
 	```
 1. Click on the Run Cell **(▸)** button
 
-> Note: Whenever the kernel is restarted, the **`import pixiedust`** cell must be run before continuing.
+> **Note**: Whenever the kernel is restarted, the **`import pixiedust`** cell must be run before continuing.
 
 PixieDust has been updated and imported, you are now ready to play with your data!
 
@@ -149,7 +147,7 @@ Here, you are passing the URL of the **Las Vegas Restaurant Inspections** CSV fi
 
 ### View the Data
 
-Now that you have the data in your notebook, it is time to take a look at it. With PixieDust's **`display`** API, you can easily view and visualize the data.
+Now that you have the data into a dataframe in your notebook, it is time to take a look at it. With PixieDust's **`display`** API, you can easily view and visualize the data.
 
 In a new cell enter and run:
 
@@ -282,7 +280,7 @@ When looking at the sample data, you may have noticed it also includes the locat
 
 For the **Map** renderers, a token is required for them to display properly. Currently, PixieDust has two map renderers (i.e, Google, MapBox). For this section of the tutorial, you will be using the **MapBox** renderer and thus a [MapBox API Access Token](https://www.mapbox.com/help/create-api-access-token/) will need to be created if you choose to continue.
 
-In a new browser tab:
+Open a new browser tab (**do not close the DSX browser tab**):
 
 1. If you do not have an MapBox account, please **Sign up** for one: [https://www.mapbox.com/studio/signup](https://www.mapbox.com/studio/signup/)
 
@@ -296,9 +294,9 @@ In a new browser tab:
 
 1. Click on **Generate**
 
-1. Copy your token
+1. Make note of your token
 
-1. **Signout** of MapBox
+1. Return to your notebook in DSX but do not close the MapBox page just yet
 
 ### Shape the Data
 
@@ -306,7 +304,9 @@ The current data includes the longitude/latitude in the **`location_1`** field a
 
 However, the current **Map** renderers in PixieDust expect the longitude and latitude as separate number fields. The first thing you will need to do is parse the **`location_1`** field into separate longitude and latitude number fields.
 
-> Note: Python is indentation sensitive. Do not mix space and tab indentations. Either use strictly spaces or tabs for all indentations.
+> **Note**: Python is indentation sensitive. Do not mix space and tab indentations. Either use strictly spaces or tabs for all indentations.  
+  
+> The last character in the field name **`location_1`** is the number **1**.
 
 In a new cell enter and run:
 
@@ -347,12 +347,13 @@ You are ready to view the data on a map.
 
 1. From the **Chart Options** dialog
 	1. Drag the **`lon`** field and the **`lat`** field and drop it into the **Keys** area
-	2. 	Drag the **`current_demerits`** field and drop it into the **Keys** area
-	3. Set the **# of Rows to Display** to 1000 
-	4. Enter your access token from MapBox into the **MapBox Access Token** field
-	4. Click **OK**
+	1. 	Drag the **`current_demerits`** field and drop it into the **Keys** area
+	1. Set the **# of Rows to Display** to 1000 
+	1. Enter your access token from MapBox into the **MapBox Access Token** field. If you left the MapBox browser tab open you may return to it, copy the token and paste it here.
 
 		![options](https://developer.ibm.com/clouddataservices/wp-content/uploads/sites/85/2017/03/pixiedust-mapbox-options.png)
+		
+	1. Click **OK**
 
 1. Click the **kind** dropdown menu and choose **choropleth**
 
@@ -363,13 +364,13 @@ You can move around the map and zoom into the various areas and get a quick glim
 
 # Summary
 
-Before finishing the tutorial and stepping away do not forget to sign out of DSX and close out of any additional tabs you opened up.
+Before finishing the tutorial and stepping away do not forget to sign out of DSX, MapBox, and close out of any additional tabs you opened up.
 
 In this tutorial, you covered some of the basics of visualizing data from a Jupyter Notebook with PixieDust in the IBM Data Science Experience. Visualization is just one aspect of PixieDust. PixieDust contains additional features such as a **Package Manager**, **Spark Progress Monitor**, and **Scala Bridge** to name a few.
 
 Likewise DSX has numerous tools to analyze your data. DSX tools make it easier to share, collaborate, and solve your toughest data challenges.
 
-Feel free to sign back into DSX at later time and continue with analyzing and visualizing this data further. Better yet, load start experimenting with your own data.
+Feel free to sign back into DSX at later time and continue with analyzing and visualizing this data further. Better yet, load and start experimenting with your own data.
 
 
 # Links
@@ -380,12 +381,14 @@ Feel free to sign back into DSX at later time and continue with analyzing and vi
 	[http://datascience.ibm.com](http://datascience.ibm.com)
 * The Jupyter Notebook  
 	[https://jupyter.org](https://jupyter.org)
+* I Am Not A Data Scientist  
+	[https://medium.com/ibm-watson-data-lab/i-am-not-a-data-scientist-efe7ca6ceba2](https://medium.com/ibm-watson-data-lab/i-am-not-a-data-scientist-efe7ca6ceba2)  
 * PixieDust  
-	[https://ibm-cds-labs.github.io/pixiedust](https://ibm-cds-labs.github.io/pixiedust)
+	[https://ibm-cds-labs.github.io/pixiedust](https://ibm-cds-labs.github.io/pixiedust)  
+* Welcome to PixieDust  
+	[https://apsportal.ibm.com/exchange/public/entry/view/5b000ed5abda694232eb5be84c3dd7c1](https://apsportal.ibm.com/exchange/public/entry/view/5b000ed5abda694232eb5be84c3dd7c1)
 * Magic for Your Python Notebook  
 	[https://developer.ibm.com/clouddataservices/2016/10/11/pixiedust-magic-for-python-notebook](https://developer.ibm.com/clouddataservices/2016/10/11/pixiedust-magic-for-python-notebook)
-* Intro to PixieDust  
-	[https://github.com/ibm-cds-labs/pixiedust/blob/master/notebook/Intro to PixieDust.ipynb](https://github.com/ibm-cds-labs/pixiedust/blob/master/notebook/Intro%20to%20PixieDust.ipynb)
 * FlightPredict II: The Sequel  
 	[https://medium.com/ibm-watson-data-lab/flightpredict-ii-the-sequel-fb613afd6e91](https://medium.com/ibm-watson-data-lab/flightpredict-ii-the-sequel-fb613afd6e91)
 
