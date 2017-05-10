@@ -6,7 +6,7 @@
 
 # Overview
 
-In this tutorial, you will learning about and using:
+In this tutorial, you will be learning about and using:
 
 * [IBM Data Science Experience](http://datascience.ibm.com/) (DSX)
 * [Jupyter Notebooks](https://jupyter.org/)
@@ -89,7 +89,7 @@ With interactive notebooks, a mundane task like creating a simple chart or savin
 
 ![chart](https://developer.ibm.com/wp-content/uploads/sites/85/2016/10/hairymatplotlib.png)
 
-To improve the notebook experience PixieDust simplies much of this and provides a single **`display()`** to visualize your data.
+To improve the notebook experience PixieDust simplifies much of this and provides a single **`display()`** API to visualize your data.
 
 ### Update PixieDust
 
@@ -102,7 +102,7 @@ DSX already comes with the PixieDust library installed, but it is always a good 
 	```
 1. Click on the Run Cell **(▸)** button  
 
-After the cell completes, if PixieDust instructed to restart the kernel, from the notebook toolbar menu:
+After the cell completes, if instructed to restart the kernel, from the notebook toolbar menu:
 
 1. Go to **> Kernel > Restart**
 2. Click **Restart** in the confirmation dialog
@@ -127,9 +127,11 @@ PixieDust has been updated and imported, you are now ready to play with your dat
 
 # Las Vegas Open Data
 
+You now need some data! Many cities are now making much of their data available. One such city is Las Vegas.
+
 **Las Vegas Open Data** is the online home of a large portion of the data the City of Las Vegas collects and makes available for citizens to see and use.  
 
-Since you are here in Las Vegas, it would be good to take a look at some data from the city of Las Vegas. More specifically, the [Las Vegas Restaurant Inspections](https://opendata.lasvegasnevada.gov/Public-Safety/Restaurant-Inspections/q8ye-5kwk) data. This dataset contains demerits, grades, etc from inspections of Las Vegas restaurants.
+It would be good to take a look at some data from the city of Las Vegas. More specifically, the [Las Vegas Restaurant Inspections](https://opendata.lasvegasnevada.gov/Public-Safety/Restaurant-Inspections/q8ye-5kwk) data. This dataset contains demerits, grades, etc from inspections of Las Vegas restaurants.
 
 ### Load the Data
 
