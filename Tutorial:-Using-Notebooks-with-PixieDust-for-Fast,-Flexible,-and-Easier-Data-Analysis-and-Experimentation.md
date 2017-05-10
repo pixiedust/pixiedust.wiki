@@ -98,7 +98,7 @@ DSX already comes with the PixieDust library installed, but it is always a good 
 1. In the first cell of the notebook enter:
 
 	```
-	!pip install --user --upgrade pixiedust
+	!pip install --upgrade pixiedust
 	```
 1. Click on the Run Cell **(▸)** button  
 
