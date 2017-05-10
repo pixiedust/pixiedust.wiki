@@ -2,7 +2,7 @@
 > Interactive notebooks are powerful tools for fast and flexible experimentation and data analysis. Notebooks can contain live code, static text, equations and visualizations. In this lab, you create a notebook via the IBM Data Science Experience to explore and visualize data to gain insight. We will be using PixieDust, an open source Python notebook helper library, to visualize the data in different ways (e.g., charts, maps, etc.) with one simple call.
 
 ![pixiedust](https://developer.ibm.com/clouddataservices/wp-content/uploads/sites/85/2017/03/pixiedust200.png)
-<br>  
+<br/>  
 
 # Overview
 
@@ -391,6 +391,8 @@ Feel free to sign back into DSX at later time and continue with analyzing and vi
 	[https://apsportal.ibm.com/exchange/public/entry/view/5b000ed5abda694232eb5be84c3dd7c1](https://apsportal.ibm.com/exchange/public/entry/view/5b000ed5abda694232eb5be84c3dd7c1)
 * Magic for Your Python Notebook  
 	[https://developer.ibm.com/clouddataservices/2016/10/11/pixiedust-magic-for-python-notebook](https://developer.ibm.com/clouddataservices/2016/10/11/pixiedust-magic-for-python-notebook)
+* Make Your Own Custom Visualization  
+	[http://ibm.biz/pixiedustvis](http://ibm.biz/pixiedustvis)
 * FlightPredict II: The Sequel  
 	[https://medium.com/ibm-watson-data-lab/flightpredict-ii-the-sequel-fb613afd6e91](https://medium.com/ibm-watson-data-lab/flightpredict-ii-the-sequel-fb613afd6e91)
 
