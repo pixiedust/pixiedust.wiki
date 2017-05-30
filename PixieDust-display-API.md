@@ -1,6 +1,6 @@
-# PixieDust display() API
+# PixieDust `display()` API
 
-PixieDust provides a simple display() API that lets you visualize and chart your data in different ways. You can invoke the display API on any object (e.g. Spark DataFrame, Pandas DataFrame, etc...). Pixiedust display will then introspect the object, determine what visualizations are capable of handling the data and then make them available as menus within the output of the cell. If no visualization is found, then Pixiedust display will display an error message. Pixiedust display comes with a set of built-in visualizations e.g. tables, bar charts, line charts, scatter plots, maps, etc...). 
+PixieDust provides a simple `display()` API that lets you visualize and chart your data in different ways. You can invoke the display API on any object (e.g. Spark DataFrame, Pandas DataFrame, etc...). Pixiedust display will then introspect the object, determine what visualizations are capable of handling the data and then make them available as menus within the output of the cell. If no visualization is found, then Pixiedust display will display an error message. Pixiedust display comes with a set of built-in visualizations e.g. tables, bar charts, line charts, scatter plots, maps, etc...). 
 
 PixieDust display is also extensible, it provides a simple API that lets you write your own visualization plugin, using HTML, JavaScript and CSS.
 
@@ -41,9 +41,9 @@ dd = sqlContext.createDataFrame(
 display(dd)
 ```
 
-In the case above, display() will look up into its internal registry to build a list of visualizations that can handle a Spark DataFrame and will generate the a menu toobar for each of them. The cell output will look like this:
+In the case above, `display()` will look up into its internal registry to build a list of visualizations that can handle a Spark DataFrame and will generate the a menu toobar for each of them. The cell output will look like this:
 
-![Sample PixieDust display](https://github.com/DTAIEB/demos/raw/master/resources/PixieDust Sample Display.png)
+<img src="https://github.com/DTAIEB/demos/raw/master/resources/PixieDust%20Sample%20Display.png" width="512" title="Sample PixieDust display">
 
 The table above display extended information about the Spark DataFrame:  
  * Schema: give detailed information about the DataFrame schema
@@ -66,27 +66,28 @@ Here are the commons options for every charts:
 
 For example, Bar Chart will show the following options dialog:
 
-![PixieDust options Dialog](https://github.com/DTAIEB/demos/raw/master/resources/PixieDust Options Dialog.png)
+<img src="https://github.com/DTAIEB/demos/raw/master/resources/PixieDust%20Options%20Dialog.png" width="512" title="PixieDust options Dialog">
 
-###Bar Charts
+### Bar Charts
 Bar charts are frequently used because they make it easy to compare between each item. When you select more than one key or value, you have the option to choose between 2 types of bar chart:  
 * Stacked: items in a category are represented in a single column with different color for each segment  
 * Grouped: items in a category are displayed side by side, making it easier to compare between each other.  
 
 In our example, we use a Grouped bar chart showing the quarterly number of unique customers grouped by year:
 
-![PixieDust Bar Chart](https://github.com/DTAIEB/demos/raw/master/resources/PixieDust Bar Chart.png)
+<img src="https://github.com/DTAIEB/demos/raw/master/resources/PixieDust%20Bar%20Chart.png" width="512" title="PixieDust Bar Chart">
 
-###Line Charts
-![PixieDust Line Chart](https://github.com/DTAIEB/demos/raw/master/resources/PixieDust Line Chart.png)
+### Line Charts
 
-###Scatter Plots
+<img src="https://github.com/DTAIEB/demos/raw/master/resources/PixieDust%20Line%20Chart.png" width="512" title="PixieDust Line Chart">
 
-###Pie Charts
+### Scatter Plots
 
-###Map
+### Pie Charts
 
-###Histograms
+### Map
+
+### Histograms
 
 ##Conclusion:
-Pixiedust display has a built-in set of chart visualizations that can render Spark and Pandas dataframe. The generated charts are easy to configure and also offer interactivity like Panning, zooming and tooltip. Pixiedust display() is also extensible and provide an API to let you write your own vizualizations.
+Pixiedust display has a built-in set of chart visualizations that can render Spark and Pandas dataframe. The generated charts are easy to configure and also offer interactivity like Panning, zooming and tooltip. Pixiedust `display()` is also extensible and provide an API to let you write your own visualizations.
