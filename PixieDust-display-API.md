@@ -1,6 +1,5 @@
 # PixieDust display() API
 
-##Introduction
 PixieDust provides a simple display() API that lets you visualize and chart your data in different ways. You can invoke the display API on any object (e.g. Spark DataFrame, Pandas DataFrame, etc...). Pixiedust display will then introspect the object, determine what visualizations are capable of handling the data and then make them available as menus within the output of the cell. If no visualization is found, then Pixiedust display will display an error message. Pixiedust display comes with a set of built-in visualizations e.g. tables, bar charts, line charts, scatter plots, maps, etc...). 
 
 PixieDust display is also extensible, it provides a simple API that lets you write your own visualization plugin, using HTML, JavaScript and CSS.
