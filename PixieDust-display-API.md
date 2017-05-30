@@ -8,7 +8,7 @@ PixieDust display is also extensible, it provides a simple API that lets you wri
 ## Getting Started
 To get started, let's look at some sample code that create a data frame with simple data.
 
-```
+```python
 #import pixiedust display module
 from pixiedust.display import *
 
