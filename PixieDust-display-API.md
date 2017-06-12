@@ -89,5 +89,5 @@ In our example, we use a Grouped bar chart showing the quarterly number of uniqu
 
 ### Histograms
 
-##Conclusion:
+## Conclusion:
 Pixiedust display has a built-in set of chart visualizations that can render Spark and Pandas dataframe. The generated charts are easy to configure and also offer interactivity like Panning, zooming and tooltip. Pixiedust `display()` is also extensible and provide an API to let you write your own visualizations.
