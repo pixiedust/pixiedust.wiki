@@ -1,4 +1,4 @@
-##Introduction
+## Introduction
 You can use the PackageManager component of Pixiedust to install and uninstall maven packages into your notebook kernel without editing configuration files. This component is essential when you run notebooks from a hosted cloud environment and do not have access to the configuration files.  
 You can use this component in the following ways:  
 *  [Install a spark package from](../analyze-data/Package-Manager.html#installasparkpackage) [spark-packages.org](https://spark-packages.org/).  
