@@ -390,7 +390,7 @@ Feel free to sign back into DSX at later time and continue with analyzing and vi
 * I Am Not A Data Scientist  
 	[https://medium.com/ibm-watson-data-lab/i-am-not-a-data-scientist-efe7ca6ceba2](https://medium.com/ibm-watson-data-lab/i-am-not-a-data-scientist-efe7ca6ceba2)  
 * PixieDust  
-	[https://ibm-cds-labs.github.io/pixiedust](https://ibm-cds-labs.github.io/pixiedust)  
+	[https://ibm-watson-data-lab.github.io/pixiedust](https://ibm-watson-data-lab.github.io/pixiedust)  
 * Welcome to PixieDust  
 	[https://apsportal.ibm.com/exchange/public/entry/view/5b000ed5abda694232eb5be84c3dd7c1](https://apsportal.ibm.com/exchange/public/entry/view/5b000ed5abda694232eb5be84c3dd7c1)
 * Magic for Your Python Notebook  
