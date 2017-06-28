@@ -153,7 +153,7 @@ The output from this cell includes the default PixieDust visualizations (e.g., T
 
 # Keeping It Simple
 
-You have experimented with the default PixieDust visualizations and none of them suit your needs. Sure, you can submit an [enhancement request](https://github.com/ibm-cds-labs/pixiedust/issues) to get new visulizations into Pixiedust, but why not get ahead of the game and try to [create it yourself](https://ibm-cds-labs.github.io/pixiedust/writeviz.html).
+You have experimented with the default PixieDust visualizations and none of them suit your needs. Sure, you can submit an [enhancement request](https://github.com/ibm-cds-labs/pixiedust/issues) to get new visulizations into Pixiedust, but why not get ahead of the game and try to [create it yourself](https://ibm-watson-data-lab.github.io/pixiedust/writeviz.html).
 
 Amongst all it's visualization PixieDust also includes a nice table view of your data. But sometimes simple is better. So, why not make your first visualization an even simpler table view?
 
@@ -369,7 +369,7 @@ Before finishing the tutorial and stepping away:
 
 In this tutorial, you covered some of the basics of creating your own visualizations with PixieDust. While the visualization were created in the notebook. They can easily be made into and distributed as a Python module for better sharing and integrating into PixieDust.  
 
-Neither the table nor the word cloud were intricate visualizations. However, they did provide you with the building blocks needed to tackle more [advanced views](https://ibm-cds-labs.github.io/pixiedust/writeviz.html). 
+Neither the table nor the word cloud were intricate visualizations. However, they did provide you with the building blocks needed to tackle more [advanced views](https://ibm-watson-data-lab.github.io/pixiedust/writeviz.html). 
 
 Feel free to sign back into DSX at later time and continue playing with these visualization or better yet create other visualizations. Who knows maybe you could even contribute your visualization back to the PixieDust community.
 
@@ -383,8 +383,8 @@ Feel free to sign back into DSX at later time and continue playing with these vi
 * I Am Not A Data Scientist  
 	[https://medium.com/ibm-watson-data-lab/i-am-not-a-data-scientist-efe7ca6ceba2](https://medium.com/ibm-watson-data-lab/i-am-not-a-data-scientist-efe7ca6ceba2)  
 * PixieDust  
-	[https://ibm-cds-labs.github.io/pixiedust](https://ibm-cds-labs.github.io/pixiedust)  
+	[https://ibm-watson-data-lab.github.io/pixiedust](https://ibm-watson-data-lab.github.io/pixiedust)  
 * Welcome to PixieDust  
 	[https://apsportal.ibm.com/exchange/public/entry/view/5b000ed5abda694232eb5be84c3dd7c1](https://apsportal.ibm.com/exchange/public/entry/view/5b000ed5abda694232eb5be84c3dd7c1)
 * Write a new PixieDust Visualization  
-	[https://ibm-cds-labs.github.io/pixiedust/writeviz.html](https://ibm-cds-labs.github.io/pixiedust/writeviz.html)
+	[https://ibm-watson-data-lab.github.io/pixiedust/writeviz.html](https://ibm-watson-data-lab.github.io/pixiedust/writeviz.html)
