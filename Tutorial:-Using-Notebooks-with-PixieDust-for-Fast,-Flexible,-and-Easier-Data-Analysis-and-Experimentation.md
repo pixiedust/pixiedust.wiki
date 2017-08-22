@@ -72,7 +72,7 @@ From within the new project, you will create your notebook:
 1. Click the **Blank** tab in the Create Notebook form
 1. Enter a **Name** for the notebook
 1. Select **Python 2** for the Language
-1. Select **1.6** for the Spark version
+1. Select **2.0** for the Spark version
 1. Select the **Spark Service**
 1. Click **Create Notebook**
 
