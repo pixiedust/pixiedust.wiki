@@ -12,7 +12,7 @@ Its current capabilities include:
 
    ![graph map](http://developer.ibm.com/clouddataservices/wp-content/uploads/sites/47/2016/07/pd_graphmap.png)
 
-- **Export.** Download data to .csv, html, json, etc. locally on your laptop or into a variety of back-end data sources, like Cloudant, dashDB, GraphDB, etc...
+- **Export.** Download data to .csv, html, json, etc. locally on your laptop or into a variety of back-end data sources, like Cloudant, DB2 on Cloud, etc...
 
    ![save as options](http://developer.ibm.com/clouddataservices/wp-content/uploads/sites/47/2016/07/pd_download.png)
 
@@ -20,5 +20,5 @@ Its current capabilities include:
 
 - **Extensibility.** Create your own visualizations using the pixiedust extensibility APIs. If you know html and css, you can write and deliver amazing graphics without forcing notebook users to type one line of code. Use the shape of the data to control when Pixiedust shows your visualization in a menu.
 
-_**Note:** Pixiedust currently works with Spark 1.6 and Python 2.7._  
-_**Note:** Pixiedust currently supports Spark DataFrames, Spark GraphFrames and Pandas DataFrames, with more to come. If you can't wait, write your own today and contribute it back._
+_**Note:** Pixiedust currently works with Spark 1.6 through 2.2 and Python 2.7 through 3.6._  
+_**Note:** Pixiedust currently supports Spark and Pandas DataFrames, with more to come. If you can't wait, write your own today and contribute it back._
